@@ -1,5 +1,5 @@
 google-cloud-bigquery==3.47.0
-# 2.x: google-adk 2.14 requires google-genai below 3
+# google-adk 2.17.1 requires google-genai >=2.34,<4; tested together with 2.34.0
 google-genai==2.34.0
-google-adk==2.14.1
+google-adk==2.17.1
 numpy==2.5.3
