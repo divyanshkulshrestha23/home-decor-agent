@@ -15,6 +15,10 @@ MODEL_LOCATION = os.environ.get("MODEL_LOCATION", "global")
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "gemini-3.5-flash")
 AGENT_TEMPERATURE = float(os.environ.get("AGENT_TEMPERATURE", "0.2"))
 
+# Without a timeout, a Vertex AI request that never answers waits forever (seen with
+# photo + voice input).
+MODEL_TIMEOUT_SECONDS = float(os.environ.get("MODEL_TIMEOUT_SECONDS", "90"))
+
 CATEGORIES = sorted(PRICE_RANGE_INR)
 TOP_K = 5
 
@@ -22,14 +26,15 @@ TOP_K = 5
 def model_config():
     """Generation settings shared by all agents.
 
-    Low temperature for consistent answers, and retries with backoff when
-    Vertex AI returns 429 (rate limit) or a 5xx error.
+    Low temperature for consistent answers, a timeout so a request that never
+    answers fails instead of hanging, and retries with backoff when Vertex AI
+    returns 429 (rate limit) or a 5xx error.
     """
     from google.genai import types
 
     return types.GenerateContentConfig(
         temperature=AGENT_TEMPERATURE,
-        http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+        http_options=types.HttpOptions(timeout=int(MODEL_TIMEOUT_SECONDS * 1000), retry_options=types.HttpRetryOptions(
             attempts=5, initial_delay=2.0, max_delay=30.0, http_status_codes=[429, 500, 502, 503, 504],
         )),
     )

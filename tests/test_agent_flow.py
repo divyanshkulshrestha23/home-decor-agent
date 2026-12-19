@@ -129,6 +129,12 @@ def test_agent_uses_low_temperature():
     assert retry.attempts == 5 and 429 in retry.http_status_codes
 
 
+def test_model_calls_have_a_timeout():
+    agent = build_find_similar_agent(FakeSearch([]), model=ScriptedLlm())
+    # HttpOptions.timeout is in milliseconds.
+    assert agent.generate_content_config.http_options.timeout == 90_000
+
+
 def test_build_message_needs_something():
     with pytest.raises(ValueError):
         build_message()
