@@ -196,6 +196,18 @@ python3 -m agent.cli --image chair.jpg --audio note.m4a
 Each run prints the reply and every tool call, including the agent transfer, the SQL it
 ran, and the products the search returned.
 
+To try the assistant in ADK's web UI instead, with conversations saved to a local SQLite
+file so they survive a restart:
+
+```bash
+export GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID
+adk web --session_service_uri "sqlite:///sessions.db" adk_web
+```
+
+Open the printed address and pick `home_decor_agent`. You can attach photos in the chat,
+switch between shopping and store questions in one conversation, and see each transfer,
+tool call and SQL query in the events panel.
+
 **5. Run the evaluations**
 
 ```bash
@@ -211,6 +223,7 @@ python3 -m evals.search_eval run --project YOUR_PROJECT_ID
 
 ```
 agent/      router, find-similar and analyst agents; search; guarded SQL tools; CLI
+adk_web/    entry point for `adk web` (ADK's development UI)
 catalog/    dataset filtering, categories, pricing, image extraction, embeddings, loading
 sales/      synthetic sales generator and loader
 evals/      search, agent-behaviour and analytics evaluations, with their test cases
