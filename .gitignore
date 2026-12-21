@@ -14,3 +14,6 @@ __pycache__/
 evals/data/search_cases.jsonl
 evals/data/query_paths.txt
 evals/results/
+
+# Local ADK session databases
+*.db
